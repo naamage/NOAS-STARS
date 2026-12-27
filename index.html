@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הַכּוֹכָבִים שֶׁל נוֹעָה ✨ סְטִיץ' וּבְלוּאִי</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Rubik', 'sans-serif'],
+                        playful: ['Fredoka', 'Rubik', 'sans-serif'],
+                    },
+                    colors: {
+                        'stitch-blue': '#0284c7',
+                        'stitch-deep': '#0369a1',
+                        'stitch-light': '#e0f2fe',
+                        'stitch-pink': '#f472b6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at 10% 15%, rgba(244, 114, 182, 0.18) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.15) 0%, transparent 45%),
+                        linear-gradient(155deg, #f0f9ff 0%, #fdf2f8 52%, #f5f3ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(244, 114, 182, 0.45); }
+            50% { box-shadow: 0 0 0 12px rgba(244, 114, 182, 0); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            70% { transform: scale(1.12); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-float {
+            animation: float 3.4s ease-in-out infinite;
+        }
+        .animate-reward-ready {
+            animation: pulseGlow 2s infinite;
+        }
+        .star-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 12px 32px -8px rgba(14, 165, 233, 0.14), 0 4px 12px -2px rgba(244, 114, 182, 0.1);
+        }
+        .tactile-card {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .tactile-card:hover {
+            transform: translateY(-3px);
+        }
+        .tactile-card:active {
+            transform: translateY(2px) scale(0.98);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-16 relative">
+
+    <!-- Password Lock Screen Overlay (Privacy Protection) -->
+    <div id="lock-screen" class="fixed inset-0 z-[100] flex items-center justify-center p-4" style="background: linear-gradient(155deg, #e0f2fe 0%, #fce7f3 52%, #f5f3ff 100%);">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl max-w-sm w-full p-7 shadow-2xl border border-pink-200/80 text-center space-y-5">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 p-1 shadow-lg ring-4 ring-pink-100 overflow-hidden">
+                <img src="stitch.jpg" onerror="this.style.display='none'" class="w-full h-full object-cover rounded-xl" alt="סטיץ'">
+            </div>
+            <div>
+                <h2 class="font-playful text-2xl font-bold bg-gradient-to-l from-sky-600 via-indigo-600 to-pink-500 bg-clip-text text-transparent">
+                    הַכּוֹכָבִים שֶׁל נוֹעָה 🔒
+                </h2>
+                <p class="text-xs text-slate-500 mt-1.5 font-medium">
+                    לוּחַ פְּרָטִי לְנוֹעָה, לַהוֹרִים, לְמוֹרַת הַשִּׁילּוּב וּלְנַעֲמָה.<br>הַזִּינִי סִיסְמָה כְּדֵי לְהִכָּנֵס:
+                </p>
+            </div>
+            <form onsubmit="event.preventDefault(); checkBoardPassword();" class="space-y-3">
+                <input type="password" id="lock-password-input" placeholder="סִיסְמַת כְּנִיסָה..." autocomplete="current-password" class="w-full rounded-2xl border-2 border-sky-200 bg-slate-50/70 px-4 py-3 text-center text-base font-bold text-slate-800 focus:outline-hidden focus:border-pink-400 focus:bg-white transition">
+                <p id="lock-error-msg" class="hidden text-xs font-bold text-rose-600">סִיסְמָה שְׁגוּיָה, נַסִּי שׁוּב 🙏</p>
+                <button type="submit" class="w-full bg-gradient-to-l from-sky-500 via-indigo-500 to-pink-500 hover:opacity-95 text-white font-bold text-sm py-3 rounded-2xl shadow-md transition">
+                    כְּנִיסָה לַלּוּחַ ✨
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar (Clean & Age-Appropriate for 10yo) -->
+    <header class="bg-white/85 backdrop-blur-md border-b border-sky-100/80 sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Brand / Character Pill -->
+            <div class="flex items-center gap-3">
+                <div id="header-avatar-box" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 p-0.5 shadow-md ring-2 ring-pink-200 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img id="custom-header-img" src="stitch.jpg" onerror="this.classList.add('hidden'); document.getElementById('default-header-svg').classList.remove('hidden');" class="w-full h-full object-cover rounded-xl" alt="סטיץ'">
+                    <svg id="default-header-svg" viewBox="0 0 100 100" class="hidden w-full h-full">
+                        <path d="M22 48 C2 26, 2 10, 26 24 C31 27, 32 38, 32 46 Z" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+                        <path d="M20 43 C9 28, 9 18, 24 27 Z" fill="#f472b6" opacity="0.85"/>
+                        <path d="M78 48 C98 26, 98 10, 74 24 C69 27, 68 38, 68 46 Z" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+                        <path d="M80 43 C91 28, 91 18, 76 27 Z" fill="#f472b6" opacity="0.85"/>
+                        <ellipse cx="50" cy="56" rx="28" ry="24" fill="#3b82f6"/>
+                        <path d="M45 33 Q50 24 55 33" fill="#2563eb" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                        <ellipse cx="37" cy="52" rx="10" ry="12" fill="#93c5fd" transform="rotate(-12 37 52)"/>
+                        <ellipse cx="63" cy="52" rx="10" ry="12" fill="#93c5fd" transform="rotate(12 63 52)"/>
+                        <circle cx="38" cy="52" r="6.5" fill="#0f172a"/>
+                        <circle cx="40.5" cy="49" r="2.4" fill="#ffffff"/>
+                        <circle cx="62" cy="52" r="6.5" fill="#0f172a"/>
+                        <circle cx="64.5" cy="49" r="2.4" fill="#ffffff"/>
+                        <ellipse cx="29" cy="61" rx="4" ry="2.2" fill="#f472b6" opacity="0.55"/>
+                        <ellipse cx="71" cy="61" rx="4" ry="2.2" fill="#f472b6" opacity="0.55"/>
+                        <ellipse cx="50" cy="59" rx="6" ry="4.5" fill="#1e3a8a"/>
+                        <path d="M35 67 Q50 79 65 67" fill="none" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-playful text-xl sm:text-2xl font-bold bg-gradient-to-l from-sky-600 via-indigo-600 to-pink-500 bg-clip-text text-transparent">
+                            הַכּוֹכָבִים שֶׁל נוֹעָה
+                        </h1>
+                        <span class="text-lg">✨🦜</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium">
+                        <span class="text-pink-600 font-bold">אַתְּ אַלּוּפָה וַאֲנַחְנוּ מַאֲמִינִים בָּךְ 🌟</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Controls (Sound Toggle, Share, Settings) -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button id="sound-toggle-btn" onclick="toggleSound()" title="צְלִילִים" class="w-9 h-9 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 flex items-center justify-center text-sm transition">
+                    🔊
+                </button>
+                <button onclick="sendWhatsAppUpdate()" title="שַׁלְּחִי עִדְכּוּן לְוָואטְסְאַפּ" class="text-xs font-bold text-white bg-emerald-500 hover:bg-emerald-600 flex items-center gap-1 px-3 py-2 rounded-xl transition shadow-xs">
+                    <span>📲</span>
+                    <span class="hidden sm:inline">שַׁלְּחִי עִדְכּוּן</span>
+                </button>
+                <button onclick="shareBoardLink()" class="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 flex items-center gap-1 px-3 py-2 rounded-xl transition border border-emerald-200">
+                    <span>🔗</span>
+                    <span class="hidden sm:inline">שַׁתְּפִי לוּחַ</span>
+                </button>
+                <button onclick="toggleAdminModal()" class="text-xs font-medium text-slate-600 hover:text-stitch-blue flex items-center gap-1 bg-slate-50 hover:bg-sky-50 px-3 py-2 rounded-xl transition border border-slate-200/80">
+                    <span>⚙️</span>
+                    <span class="hidden sm:inline">הַגְדָּרוֹת (נַעֲמָה)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 pt-5 space-y-6 relative z-10">
+
+        <!-- HERO SECTION: Goal Tracker + Star Jar + Companions -->
+        <section id="hero-card" class="rounded-3xl p-5 sm:p-7 border border-pink-200/80 shadow-xl shadow-pink-200/40 relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #fff1f5 0%, #fce7f3 48%, #f3e8ff 100%);">
+            <!-- Top Accent Bar -->
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-pink-500 via-fuchsia-400 to-sky-400"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <!-- Left/Right Primary Star Counter (7 cols) -->
+                <div class="md:col-span-7 space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-amber-300 via-yellow-300 to-amber-400 flex items-center justify-center text-4xl sm:text-5xl shadow-lg shadow-amber-300/40 ring-4 ring-white/80 shrink-0 animate-float">
+                            ⭐
+                        </div>
+                        <div>
+                            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-pink-700 bg-white/80 px-3 py-0.5 rounded-full mb-1 border border-pink-200/70 shadow-2xs">
+                                הַיַּעַד הַבָּא לַצּ'וּפָּר
+                            </span>
+                            <div class="flex items-baseline gap-2">
+                                <span id="star-count" class="font-playful text-5xl sm:text-6xl font-bold text-slate-800 leading-none drop-shadow-xs">0</span>
+                                <span class="text-lg sm:text-xl font-bold text-slate-600">מִתּוֹךְ <span id="goal-count" class="text-pink-700 font-extrabold">2</span> כּוֹכָבִים</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Star Slots -->
+                    <div id="star-slots-row" class="flex items-center gap-2 flex-wrap bg-white/75 backdrop-blur-xs p-3 rounded-2xl border border-pink-200/60 shadow-inner">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Progress Bar & Status Pill -->
+                    <div class="space-y-1.5">
+                        <div class="w-full h-4 bg-white/80 rounded-full overflow-hidden p-0.5 border border-pink-200/70 shadow-2xs">
+                            <div id="progress-bar" class="h-full bg-gradient-to-l from-pink-500 via-fuchsia-500 to-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <p id="progress-message" class="text-xs sm:text-sm font-bold text-slate-700">
+                            עוֹד 2 כּוֹכָבִים לַצּ'וּפָּר הַבָּא! אַתְּ אַלּוּפָה 🌟
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Companions & Personal World Card (5 cols) -->
+                <div class="md:col-span-5 bg-white/75 backdrop-blur-xs rounded-2xl p-4 border border-pink-200/70 shadow-sm flex flex-col justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <img id="custom-badge-img" class="hidden w-14 h-14 object-cover rounded-2xl border-2 border-pink-200 shadow-xs shrink-0" alt="תמונה מותאמת">
+                        <div id="default-badge-svgs" class="flex items-center justify-center shrink-0 bg-white/85 px-2 py-1.5 rounded-2xl border border-sky-100 shadow-2xs">
+                            <!-- Two cute parrots (Blue & Green) sitting close together as friends -->
+                            <svg viewBox="0 0 110 72" class="w-24 h-14" aria-label="תוכי כחול ותוכי ירוק חברים">
+                                <!-- Shared wooden branch -->
+                                <path d="M8 58 Q55 54 102 58" fill="none" stroke="#92400e" stroke-width="4.5" stroke-linecap="round"/>
+                                <path d="M84 56 Q92 49 97 50" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <!-- Blue Parrot (Left) -->
+                                <g transform="translate(0, 0)">
+                                    <!-- Tail -->
+                                    <path d="M32 48 L22 65 L35 61 Z" fill="#0369a1"/>
+                                    <!-- Feet (two complete feet) -->
+                                    <path d="M34 51 L34 57 M31 57 L37 57" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M43 51 L43 57 M40 57 L46 57" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+                                    <!-- Body -->
+                                    <ellipse cx="39" cy="39" rx="13" ry="15" fill="#0ea5e9"/>
+                                    <!-- Belly -->
+                                    <ellipse cx="41" cy="41" rx="8" ry="10" fill="#bae6fd"/>
+                                    <!-- Wings -->
+                                    <path d="M27 33 Q24 44 33 48 Q34 40 31 32 Z" fill="#0284c7"/>
+                                    <path d="M49 33 Q52 43 46 47 Q45 40 47 33 Z" fill="#0284c7"/>
+                                    <!-- Head -->
+                                    <circle cx="40" cy="23" r="10.5" fill="#38bdf8"/>
+                                    <!-- Two Eyes -->
+                                    <circle cx="36" cy="21" r="2.2" fill="#0f172a"/>
+                                    <circle cx="36.7" cy="20.3" r="0.8" fill="#ffffff"/>
+                                    <circle cx="44.5" cy="21" r="2.2" fill="#0f172a"/>
+                                    <circle cx="45.2" cy="20.3" r="0.8" fill="#ffffff"/>
+                                    <!-- Rosy cheeks -->
+                                    <ellipse cx="33.5" cy="24.5" rx="2" ry="1.2" fill="#f472b6" opacity="0.6"/>
+                                    <ellipse cx="46.5" cy="24.5" rx="2" ry="1.2" fill="#f472b6" opacity="0.6"/>
+                                    <!-- Beak -->
+                                    <path d="M38.5 23.5 L42.5 23.5 L40.5 28 Z" fill="#f59e0b" stroke="#d97706" stroke-width="0.6"/>
+                                </g>
+
+                                <!-- Little heart between the two friends -->
+                                <path d="M55 18 C55 15.5 52 15.5 52 18 C52 20 55 22 55 22 C55 22 58 20 58 18 C58 15.5 55 15.5 55 18 Z" fill="#f472b6"/>
+
+                                <!-- Green Parrot (Right) -->
+                                <g transform="translate(0, 0)">
+                                    <!-- Tail -->
+                                    <path d="M78 48 L88 65 L75 61 Z" fill="#15803d"/>
+                                    <!-- Feet (two complete feet) -->
+                                    <path d="M67 51 L67 57 M64 57 L70 57" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M76 51 L76 57 M73 57 L79 57" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+                                    <!-- Body -->
+                                    <ellipse cx="71" cy="39" rx="13" ry="15" fill="#22c55e"/>
+                                    <!-- Belly -->
+                                    <ellipse cx="69" cy="41" rx="8" ry="10" fill="#bbf7d0"/>
+                                    <!-- Wings -->
+                                    <path d="M83 33 Q86 44 77 48 Q76 40 79 32 Z" fill="#16a34a"/>
+                                    <path d="M61 33 Q58 43 64 47 Q65 40 63 33 Z" fill="#16a34a"/>
+                                    <!-- Head -->
+                                    <circle cx="70" cy="23" r="10.5" fill="#4ade80"/>
+                                    <!-- Two Eyes -->
+                                    <circle cx="65.5" cy="21" r="2.2" fill="#0f172a"/>
+                                    <circle cx="66.2" cy="20.3" r="0.8" fill="#ffffff"/>
+                                    <circle cx="74" cy="21" r="2.2" fill="#0f172a"/>
+                                    <circle cx="74.7" cy="20.3" r="0.8" fill="#ffffff"/>
+                                    <!-- Rosy cheeks -->
+                                    <ellipse cx="63.5" cy="24.5" rx="2" ry="1.2" fill="#f472b6" opacity="0.6"/>
+                                    <ellipse cx="76.5" cy="24.5" rx="2" ry="1.2" fill="#f472b6" opacity="0.6"/>
+                                    <!-- Beak -->
+                                    <path d="M67.5 23.5 L71.5 23.5 L69.5 28 Z" fill="#f59e0b" stroke="#d97706" stroke-width="0.6"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-extrabold text-sm text-sky-950">בְּלוּאִי וּסְטִיץ' מְעוֹדְדִים!</div>
+                            <div class="text-xs text-slate-600 mt-0.5">כָּל שִׁיעוּר מְקָרֵב אוֹתָךְ לַהַפְתָּעָה שֶׁבָּחַרְתְּ.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 1: Log Attendance (Clear Visual Hierarchy & Tactile Feedback) -->
+        <section class="space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="font-playful text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-sky-500 text-white text-xs flex items-center justify-center font-bold">1</span>
+                    <span>הִשְׁתַּתַּפְתִּי בְּשִׁיעוּר! (לַחֲצִי לְהוֹסָפַת כּוֹכָבִים)</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Individual Integration Lesson -->
+                <button onclick="addLesson('individual')" class="tactile-card group bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white rounded-3xl p-5 text-right flex items-center justify-between shadow-lg shadow-sky-500/20 border border-sky-300/40">
+                    <div>
+                        <span id="individual-points-badge" class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-xs text-white text-xs font-extrabold px-3 py-1 rounded-xl mb-2">
+                            ✨ +2 כּוֹכָבִים
+                        </span>
+                        <h3 class="font-playful text-xl sm:text-2xl font-bold">שִׁיעוּר שִׁילוּב פְּרָטָנִי</h3>
+                        <p class="text-sky-100 text-xs mt-1">כְּנִיסָה וְהִשְׁתַּתְּפוּת בַּשִּׁיעוּר הַפְּרָטָנִי</p>
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform shrink-0">
+                        🌟
+                    </div>
+                </button>
+
+                <!-- Group Integration Lesson -->
+                <button onclick="addLesson('group')" class="tactile-card group bg-gradient-to-br from-pink-500 via-rose-500 to-purple-600 text-white rounded-3xl p-5 text-right flex items-center justify-between shadow-lg shadow-pink-500/20 border border-pink-300/40">
+                    <div>
+                        <span id="group-points-badge" class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-xs text-white text-xs font-extrabold px-3 py-1 rounded-xl mb-2">
+                            ✨ +1 כּוֹכָב
+                        </span>
+                        <h3 class="font-playful text-xl sm:text-2xl font-bold">שִׁיעוּר שִׁילוּב קְבוּצָתִי</h3>
+                        <p class="text-pink-100 text-xs mt-1">כְּנִיסָה וְהִשְׁתַּתְּפוּת בַּשִּׁיעוּר הַקְּבוּצָתִי</p>
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform shrink-0">
+                        ⭐
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 2: Rewards Store (Clear Locked vs Unlocked States) -->
+        <section id="rewards-section" class="glass-card rounded-3xl p-5 sm:p-6 border border-white space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-pink-100 flex items-center justify-center p-1 shrink-0">
+                        <svg viewBox="0 0 64 64" class="w-full h-full">
+                            <path d="M16 28 C4 12, 4 4, 22 20 Z" fill="#ec4899"/>
+                            <path d="M48 28 C60 12, 60 4, 42 20 Z" fill="#ec4899"/>
+                            <ellipse cx="32" cy="36" rx="18" ry="15" fill="#f472b6"/>
+                            <circle cx="25" cy="34" r="3.5" fill="#0f172a"/>
+                            <circle cx="26" cy="33" r="1.2" fill="#ffffff"/>
+                            <circle cx="39" cy="34" r="3.5" fill="#0f172a"/>
+                            <circle cx="40" cy="33" r="1.2" fill="#ffffff"/>
+                            <ellipse cx="32" cy="39" rx="3.5" ry="2.5" fill="#be185d"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-pink-500 text-white text-xs flex items-center justify-center font-bold">2</span>
+                            <h2 class="font-playful text-lg sm:text-xl font-bold text-slate-800">פִּינַּת הַצּ'וּפָּרִים שֶׁל נוֹעָה</h2>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">כְּשֶׁצּוֹבְרִים מַסְפִּיק כּוֹכָבִים, בּוֹחֲרִים צ'וּפָּר וּמְמַמְּשִׁים!</p>
+                    </div>
+                </div>
+                <span id="rewards-status-pill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+                    צוֹבְרִים כּוֹכָבִים...
+                </span>
+            </div>
+
+            <!-- Rewards Cards Grid -->
+            <div id="rewards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Custom Reward Bar -->
+            <div class="bg-slate-50/90 p-3 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row gap-2">
+                <input type="text" id="custom-reward-input" placeholder="יֵשׁ לָךְ רַעְיוֹן לְצ'וּפָּר אַחֵר? כִּיתְבִי כָּאן..." class="flex-1 bg-white rounded-xl px-4 py-2.5 text-sm border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-pink-400">
+                <button onclick="redeemCustomReward()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shrink-0">
+                    מִימּוּשׁ צ'וּפָּר אִישִׁי ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 3: Activity Feed / History -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6 border border-white">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-playful text-base sm:text-lg font-bold text-slate-700 flex items-center gap-2">
+                    <span>📜</span>
+                    <span>הַהִיסְטוֹרְיָה שֶׁל נוֹעָה</span>
+                </h3>
+                <button id="undo-btn" onclick="undoLastAction()" class="hidden text-xs font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-1.5 rounded-xl transition">
+                    ↩️ בַּטֵּל פְּעוּלָּה אַחֲרוֹנָה
+                </button>
+            </div>
+            <div id="history-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer / Psychologist Credit -->
+    <footer class="max-w-4xl mx-auto px-4 mt-8 mb-4 text-center relative z-10">
+        <div class="inline-flex items-center gap-2 bg-white/75 backdrop-blur-xs border border-pink-200/60 px-5 py-2 rounded-full shadow-2xs">
+            <span class="text-xs sm:text-sm font-bold text-slate-600">
+                נעמה גלמן • פסיכולוגית חינוכית מומחית
+            </span>
+        </div>
+    </footer>
+
+    <!-- Psychologist Settings Modal (Naama Gelman) -->
+    <div id="admin-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-sky-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-lg font-extrabold text-sky-900">הַגְדָּרוֹת תּוֹכְנִית חִיזּוּקִים ⚙️</h3>
+                    <p class="text-xs text-slate-500">נִיהוּל קְרִיטֶרְיוֹנִים וּמְחַזְּקִים • נַעֲמָה גֶּלְמַן</p>
+                </div>
+                <button onclick="toggleAdminModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <div class="space-y-4 mt-4">
+                <!-- Criteria Settings -->
+                <div class="bg-sky-50/70 p-4 rounded-2xl border border-sky-100 space-y-3">
+                    <h4 class="font-bold text-sm text-sky-900">🎯 קְרִיטֶרְיוֹן כּוֹכָבִים וְנִיקּוּד</h4>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">שִׁיעוּר פְּרָטָנִי</label>
+                            <input type="number" id="setting-individual" min="1" max="20" class="w-full rounded-xl border border-sky-200 px-3 py-1.5 text-sm font-bold text-center">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">שִׁיעוּר קְבוּצָתִי</label>
+                            <input type="number" id="setting-group" min="1" max="20" class="w-full rounded-xl border border-sky-200 px-3 py-1.5 text-sm font-bold text-center">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reinforcers Management -->
+                <div class="bg-purple-50/70 p-4 rounded-2xl border border-purple-100 space-y-3">
+                    <h4 class="font-bold text-sm text-purple-900">🎁 נִיהוּל רְשִׁימַת מְחַזְּקִים לִבְחִירָה</h4>
+                    <div id="admin-rewards-list" class="space-y-2 max-h-40 overflow-y-auto">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="flex gap-2 pt-1">
+                        <input type="text" id="new-reward-emoji" value="🎁" class="w-12 rounded-xl border border-purple-200 text-center text-sm">
+                        <input type="text" id="new-reward-title" placeholder="שֵׁם מְחַזֵּק חָדָשׁ..." class="flex-1 rounded-xl border border-purple-200 px-3 py-1.5 text-sm">
+                        <input type="number" id="new-reward-cost" min="1" max="50" placeholder="⭐" title="עֲלוּת בְּכוֹכָבִים" class="w-14 rounded-xl border border-purple-200 px-2 py-1.5 text-sm text-center font-bold">
+                        <button onclick="addNewRewardOption()" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                            + הוֹסֵף
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Card Theme Picker -->
+                <div class="bg-pink-50/70 p-4 rounded-2xl border border-pink-200/80 space-y-2.5">
+                    <h4 class="font-bold text-sm text-pink-900">🎨 צֶבַע רֶקַע לְכַרְטִיסִיַּת הַכּוֹכָבִים</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="setHeroTheme('pink-dream')" class="p-2 rounded-xl border-2 border-pink-300 text-xs font-bold text-pink-900 shadow-2xs transition hover:scale-105" style="background: linear-gradient(135deg, #fff1f5, #fce7f3, #f3e8ff);">
+                            🌸 וָרוֹד קָסוּם
+                        </button>
+                        <button type="button" onclick="setHeroTheme('cotton-candy')" class="p-2 rounded-xl border-2 border-sky-200 text-xs font-bold text-fuchsia-900 shadow-2xs transition hover:scale-105" style="background: linear-gradient(135deg, #fce7f3, #f0f9ff, #ede9fe);">
+                            🍭 צֶמֶר גֶּפֶן
+                        </button>
+                        <button type="button" onclick="setHeroTheme('berry-glow')" class="p-2 rounded-xl border-2 border-rose-300 text-xs font-bold text-rose-950 shadow-2xs transition hover:scale-105" style="background: linear-gradient(135deg, #ffe4e6, #fbcfe8, #fae8ff);">
+                            💖 וָרוֹד בּוֹלֵט
+                        </button>
+                        <button type="button" onclick="setHeroTheme('stitch-sky')" class="p-2 rounded-xl border-2 border-sky-300 text-xs font-bold text-sky-900 shadow-2xs transition hover:scale-105" style="background: linear-gradient(135deg, #e0f2fe, #f0f9ff, #fce7f3);">
+                            🦋 תְּכֵלֶת סְטִיץ'
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Photos Upload Section -->
+                <div class="bg-pink-50/70 p-4 rounded-2xl border border-pink-100 space-y-2.5">
+                    <h4 class="font-bold text-sm text-pink-900">🖼️ הַעֲלָאַת תְּמוּנוֹת אִישִׁיּוֹת (סְטִיץ' / נוֹעָה וּבְלוּאִי)</h4>
+                    <p class="text-xs text-slate-600">בַּחֲרִי תְּמוּנוֹת מֵהַמַּכְשִׁיר שֶׁלָּךְ כְּדֵי לְהַצִּיג אוֹתָן יְשִׁירוֹת בַּלּוּחַ:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <label class="cursor-pointer bg-white hover:bg-pink-100/60 border border-pink-200 rounded-xl px-3 py-2 text-xs font-bold text-pink-800 text-center transition">
+                            📷 בַּחֲרִי תְּמוּנָה רָאשִׁית (כּוֹתֶרֶת)
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'headerImg')" class="hidden">
+                        </label>
+                        <label class="cursor-pointer bg-white hover:bg-pink-100/60 border border-pink-200 rounded-xl px-3 py-2 text-xs font-bold text-pink-800 text-center transition">
+                            🦜 בַּחֲרִי תְּמוּנָה לְכַרְטִיס הַכּוֹכָבִים
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'badgeImg')" class="hidden">
+                        </label>
+                    </div>
+                    <button onclick="clearCustomImages()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 underline">
+                        הַחְזֵר לָאִיוּרִים הַמְּקוֹרִיִּים
+                    </button>
+                </div>
+
+                <!-- Save & Reset Actions -->
+                <div class="pt-2 flex items-center justify-between border-t border-slate-100">
+                    <button onclick="confirmResetProgress()" id="reset-btn" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl transition">
+                        🗑️ אִיפּוּס כּוֹכָבִים וְהִיסְטוֹרְיָה
+                    </button>
+                    <button onclick="saveSettings()" class="bg-stitch-blue hover:bg-stitch-deep text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow-md transition">
+                        שְׁמוֹר שִׁינוּיִים ✓
+                    </button>
+                </div>
+
+                <!-- Cloud Sync Code Section -->
+                <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-100 mt-3 space-y-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-bold text-sm text-emerald-900">☁️ סִינְכְּרוּן מְשׁוּתָּף (נַעֲמָה, הוֹרִים וְנוֹעָה)</h4>
+                            <span id="sync-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">מִתְחַבֵּר...</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-2">כָּל מַכְשִׁיר שֶׁיִּיכָּנֵס עִם קוֹד הַלּוּחַ הַזֶּה יִרְאֶה וִיעַדְכֵּן אֶת אוֹתָם נְתוּנִים בִּזְמַן אֱמֶת:</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="board-code-input" class="flex-1 rounded-xl border border-emerald-200 bg-white px-3 py-1.5 text-xs font-mono font-bold text-slate-700 text-left" dir="ltr">
+                            <button onclick="switchBoardCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                                הִתְחַבֵּר לַקּוֹד
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-emerald-200/70">
+                        <label class="block text-xs font-bold text-emerald-900 mb-1">🔗 הַקִּישׁוּר שֶׁיּוּעְתַּק בְּכַפְתּוֹר "שַׁתְּפִי לוּחַ" (מֵ-Google Sites):</label>
+                        <input type="url" id="setting-share-url" placeholder="https://sites.google.com/view/..." class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-1.5 text-xs text-slate-700 text-left" dir="ltr">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- Gentle Web Audio Feedback (Tone.js) ---
+        let soundEnabled = true;
+        window.toggleSound = function() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            showToast(soundEnabled ? 'הַצְּלִילִים הוּפְעֲלוּ 🎶' : 'הַצְּלִילִים הוּשְׁתְּקוּ 🔇');
+        };
+
+        async function playChime(type = 'star') {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                await Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 }
+                }).toDestination();
+                synth.volume.value = -8;
+                const now = Tone.now();
+                if (type === 'star') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.09);
+                    synth.triggerAttackRelease('G5', '8n', now + 0.18);
+                } else {
+                    synth.triggerAttackRelease(['C5', 'E5', 'G5'], '8n', now);
+                    synth.triggerAttackRelease(['E5', 'G5', 'C6'], '4n', now + 0.16);
+                }
+            } catch (e) { /* Ignore audio policy blocks */ }
+        }
+
+        // --- Cloud Sync & State Management ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'noa-stars-board';
+        const defaultFirebaseConfig = {
+            apiKey: "AIzaSyB-tHjRmcox-EFMHOe8Y9BqxqeyGpWOfvs",
+            authDomain: "noas-stars.firebaseapp.com",
+            projectId: "noas-stars",
+            storageBucket: "noas-stars.firebasestorage.app",
+            messagingSenderId: "986030636782",
+            appId: "1:986030636782:web:2dd60d49e0ecd6db20fdff"
+        };
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : defaultFirebaseConfig;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let boardId = urlParams.get('board') || 'noa-shared-board-2026';
+
+        // Safe localStorage wrapper for sandboxed iframes (e.g., Google Sites)
+        function safeGetStorage(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function safeSetStorage(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) { /* Ignore sandbox storage blocks */ }
+        }
+
+        // --- Simple Password Lock for Privacy ---
+        const BOARD_PASSWORD = 'noa2026';
+        function checkLockState() {
+            const lockScreen = document.getElementById('lock-screen');
+            if (!lockScreen) return;
+            const isUnlocked = safeGetStorage('noa_board_unlocked') === BOARD_PASSWORD;
+            if (isUnlocked) {
+                lockScreen.classList.add('hidden');
+            } else {
+                lockScreen.classList.remove('hidden');
+            }
+        }
+        window.checkBoardPassword = function() {
+            const input = document.getElementById('lock-password-input');
+            const err = document.getElementById('lock-error-msg');
+            if (!input) return;
+            if (input.value.trim() === BOARD_PASSWORD) {
+                safeSetStorage('noa_board_unlocked', BOARD_PASSWORD);
+                document.getElementById('lock-screen').classList.add('hidden');
+                if (err) err.classList.add('hidden');
+            } else {
+                if (err) err.classList.remove('hidden');
+                input.value = '';
+                input.focus();
+            }
+        };
+        checkLockState();
+
+        const defaultState = {
+            stars: 0,
+            goalStars: 2,
+            individualPoints: 2,
+            groupPoints: 1,
+            heroTheme: 'pink-dream',
+            shareUrl: '',
+            headerImg: '',
+            badgeImg: '',
+            rewards: [
+                { id: 'r1', title: 'סֶרֶט בַּקּוֹלְנוֹעַ 🍿', emoji: '🎬', desc: 'בְּחִירַת סֶרֶט כֵּיפִי בַּקּוֹלְנוֹעַ!', cost: 4 },
+                { id: 'r2', title: 'צַעֲצוּעַ קָטָן מֵהַ"פִּירָאט הָאָדוֹם"', emoji: '🏴‍☠️', desc: 'הַפְתָּעָה לִבְחִירָה בַּחֲנוּת', cost: 2 },
+                { id: 'r3', title: 'גְּלִידָה טְעִימָה 🍦', emoji: '🍨', desc: 'גְּלִידָה עִם תּוֹסָפוֹת שָׁווֹת', cost: 2 },
+                { id: 'r4', title: 'מִפְגָּשׁ עִם רוּחָה בַּחֲנוּת', emoji: '💖', desc: 'מִפְגָּשׁ כֵּיפִי וּמְיוּחָד עִם רוּחָה', cost: 2 },
+                { id: 'r5', title: 'בִּיקּוּר בַּמִּשְׂחָקִיָּה', emoji: '🎪', desc: 'זְמַן כֵּיף וּמִשְׂחָקִים בַּמִּשְׂחָקִיָּה!', cost: 4 }
+            ],
+            history: []
+        };
+        let appState = JSON.parse(safeGetStorage('noa_board_' + boardId) || 'null') || { ...defaultState };
+
+        // Load stars/history from URL parameter if opened via WhatsApp update link
+        const urlStars = urlParams.get('stars');
+        if (urlStars !== null && !isNaN(parseInt(urlStars, 10))) {
+            appState.stars = parseInt(urlStars, 10);
+        }
+        const urlData = urlParams.get('state');
+        if (urlData) {
+            try {
+                const decoded = JSON.parse(decodeURIComponent(escape(atob(urlData))));
+                if (typeof decoded.stars === 'number') appState.stars = decoded.stars;
+                if (Array.isArray(decoded.history)) appState.history = decoded.history;
+            } catch (e) { /* Ignore invalid state param */ }
+        }
+        let boardDocRef = null;
+        let unsubscribeSnapshot = null;
+
+        function updateSyncBadge(text, color = 'emerald') {
+            const badge = document.getElementById('sync-status-badge');
+            if (!badge) return;
+            badge.textContent = text;
+            const styles = {
+                emerald: 'bg-emerald-100 text-emerald-700',
+                amber: 'bg-amber-100 text-amber-800',
+                rose: 'bg-rose-100 text-rose-700'
+            };
+            badge.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${styles[color] || styles.emerald}`;
+        }
+
+        async function initCloudSync() {
+            const codeInput = document.getElementById('board-code-input');
+            if (codeInput) codeInput.value = boardId;
+
+            if (!firebaseConfig) {
+                updateSyncBadge('מַצָּב מְקוֹמִי', 'amber');
+                renderAll();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                connectToBoard(db, boardId);
+            } catch (e) {
+                console.error("Firebase init failed:", e);
+                updateSyncBadge('מַצָּב מְקוֹמִי', 'amber');
+                renderAll();
+            }
+        }
+
+        function connectToBoard(db, targetBoardId) {
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+            boardDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'boards', targetBoardId);
+
+            unsubscribeSnapshot = onSnapshot(boardDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    const loadedRewards = Array.isArray(data.rewards) && data.rewards.length > 0
+                        ? data.rewards.map(r => {
+                            if (r.id === 'r1' || r.title.includes('סרט') || r.title.includes('סֶרֶט')) return { ...r, title: 'סֶרֶט בַּקּוֹלְנוֹעַ 🍿', desc: 'בְּחִירַת סֶרֶט כֵּיפִי בַּקּוֹלְנוֹעַ!', cost: r.cost || 4 };
+                            if (r.id === 'r2' || r.title.includes('פיראט') || r.title.includes('פִּירָאט')) return { ...r, title: 'צַעֲצוּעַ קָטָן מֵהַ"פִּירָאט הָאָדוֹם"', desc: 'הַפְתָּעָה לִבְחִירָה בַּחֲנוּת' };
+                            if (r.id === 'r3' || r.title.includes('גלידה') || r.title.includes('גְּלִידָה')) return { ...r, title: 'גְּלִידָה טְעִימָה 🍦', desc: 'גְּלִידָה עִם תּוֹסָפוֹת שָׁווֹת' };
+                            if (r.id === 'r4' || r.title.includes('רוחה') || r.title.includes('רוּחָה')) return { ...r, title: 'מִפְגָּשׁ עִם רוּחָה בַּחֲנוּת', desc: 'מִפְגָּשׁ כֵּיפִי וּמְיוּחָד עִם רוּחָה' };
+                            if (r.id === 'r5' || r.title.includes('משחקייה') || r.title.includes('מִשְׂחָקִיָּה')) return { ...r, title: 'בִּיקּוּר בַּמִּשְׂחָקִיָּה', desc: 'זְמַן כֵּיף וּמִשְׂחָקִים בַּמִּשְׂחָקִיָּה!', cost: 4 };
+                            return r;
+                        })
+                        : [...defaultState.rewards];
+                    if (!loadedRewards.some(r => r.id === 'r4' || r.title.includes('רוחה') || r.title.includes('רוּחָה'))) {
+                        loadedRewards.push({ id: 'r4', title: 'מִפְגָּשׁ עִם רוּחָה בַּחֲנוּת', emoji: '💖', desc: 'מִפְגָּשׁ כֵּיפִי וּמְיוּחָד עִם רוּחָה', cost: 2 });
+                    }
+                    if (!loadedRewards.some(r => r.id === 'r5' || r.title.includes('משחקייה') || r.title.includes('מִשְׂחָקִיָּה'))) {
+                        loadedRewards.push({ id: 'r5', title: 'בִּיקּוּר בַּמִּשְׂחָקִיָּה', emoji: '🎪', desc: 'זְמַן כֵּיף וּמִשְׂחָקִים בַּמִּשְׂחָקִיָּה!', cost: 4 });
+                    }
+                    if (!loadedRewards.some(r => r.id === 'r5' || r.title.includes('משחקייה') || r.title.includes('מִשְׂחָקִיָּה'))) {
+                        loadedRewards.push({ id: 'r5', title: 'בִּקּוּר בַּמִּשְׂחָקִיָּה', emoji: '🎪', desc: 'זְמַן כֵּיף וּמִשְׂחָקִים בַּמִּשְׂחָקִיָּה!', cost: 4 });
+                    }
+                    appState = {
+                        ...defaultState,
+                        ...data,
+                        headerImg: data.headerImg || '',
+                        badgeImg: data.badgeImg || '',
+                        rewards: loadedRewards,
+                        history: Array.isArray(data.history) ? data.history : []
+                    };
+                } else {
+                    setDoc(boardDocRef, appState).catch(err => console.error("Init doc error:", err));
+                }
+                safeSetStorage('noa_board_' + targetBoardId, JSON.stringify(appState));
+                renderAll();
+                updateSyncBadge('מְחוּבָּר וּמְסוּנְכְּרָן ☁️', 'emerald');
+            }, (err) => {
+                console.error("Snapshot error:", err);
+                updateSyncBadge('מַצָּב מְקוֹמִי', 'amber');
+                renderAll();
+            });
+        }
+
+        function persistState() {
+            safeSetStorage('noa_board_' + boardId, JSON.stringify(appState));
+            renderAll();
+            if (boardDocRef) {
+                setDoc(boardDocRef, appState).catch(err => console.error("Save error:", err));
+            }
+        }
+
+        function renderAll() {
+            const heroThemes = {
+                'pink-dream': 'linear-gradient(135deg, #fff1f5 0%, #fce7f3 48%, #f3e8ff 100%)',
+                'cotton-candy': 'linear-gradient(135deg, #fce7f3 0%, #f0f9ff 50%, #ede9fe 100%)',
+                'berry-glow': 'linear-gradient(135deg, #ffe4e6 0%, #fbcfe8 50%, #fae8ff 100%)',
+                'stitch-sky': 'linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 55%, #fce7f3 100%)'
+            };
+            const heroCard = document.getElementById('hero-card');
+            if (heroCard) {
+                heroCard.style.background = heroThemes[appState.heroTheme] || heroThemes['pink-dream'];
+            }
+
+            document.getElementById('star-count').textContent = appState.stars;
+            document.getElementById('goal-count').textContent = appState.goalStars;
+            document.getElementById('individual-points-badge').textContent = `✨ +${appState.individualPoints} כּוֹכָבִים`;
+            document.getElementById('group-points-badge').textContent = `✨ +${appState.groupPoints} כּוֹכָבִים`;
+
+            // Visual Star Slots
+            const slotsRow = document.getElementById('star-slots-row');
+            const totalSlots = Math.max(appState.goalStars, appState.stars);
+            const displayCount = Math.min(totalSlots, 12);
+            let slotsHtml = '';
+            for (let i = 0; i < displayCount; i++) {
+                const filled = i < appState.stars;
+                slotsHtml += filled
+                    ? `<span class="star-pop w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-300 to-yellow-400 shadow-xs flex items-center justify-center text-lg">⭐</span>`
+                    : `<span class="w-9 h-9 rounded-xl bg-white border-2 border-dashed border-slate-200 flex items-center justify-center text-sm text-slate-300">☆</span>`;
+            }
+            if (totalSlots > 12) {
+                slotsHtml += `<span class="text-xs font-extrabold text-amber-700 px-2">+${totalSlots - 12}</span>`;
+            }
+            slotsRow.innerHTML = slotsHtml;
+
+            // Progress bar & encouragement message
+            const pct = Math.min(100, Math.round((appState.stars / appState.goalStars) * 100));
+            document.getElementById('progress-bar').style.width = pct + '%';
+
+            const remaining = Math.max(0, appState.goalStars - appState.stars);
+            const canRedeem = appState.stars >= appState.goalStars;
+            const msgEl = document.getElementById('progress-message');
+            const statusPill = document.getElementById('rewards-status-pill');
+
+            if (canRedeem) {
+                msgEl.textContent = "יֵשׁ!! צָבַרְתְּ מַסְפִּיק כּוֹכָבִים! בַּחֲרִי עַכְשָׁו צ'וּפָּר מִפִּינַּת הַצּ'וּפָּרִים 🎉🎁";
+                msgEl.className = "text-xs sm:text-sm font-extrabold text-pink-600";
+                statusPill.textContent = "🎁 אֶפְשָׁר לִבְחוֹר צ'וּפָּר!";
+                statusPill.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-700 animate-pulse";
+            } else {
+                msgEl.textContent = `עוֹד ${remaining} כּוֹכָבִים לַצּ'וּפָּר הַבָּא! אַתְּ אַלּוּפָה 🌟`;
+                msgEl.className = "text-xs sm:text-sm font-bold text-slate-600";
+                statusPill.textContent = `עוֹד ${remaining} ⭐ לַצּ'וּפָּר`;
+                statusPill.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600";
+            }
+
+            // Custom images vs default SVGs
+            const headerImg = document.getElementById('custom-header-img');
+            const headerSvg = document.getElementById('default-header-svg');
+            if (appState.headerImg) {
+                headerImg.src = appState.headerImg;
+                headerImg.classList.remove('hidden');
+                headerSvg.classList.add('hidden');
+            } else {
+                headerImg.src = 'stitch.jpg';
+                headerImg.classList.remove('hidden');
+                headerSvg.classList.add('hidden');
+            }
+
+            const badgeImg = document.getElementById('custom-badge-img');
+            const badgeSvgs = document.getElementById('default-badge-svgs');
+            if (appState.badgeImg) {
+                badgeImg.src = appState.badgeImg;
+                badgeImg.classList.remove('hidden');
+                badgeSvgs.classList.add('hidden');
+            } else {
+                badgeImg.classList.add('hidden');
+                badgeSvgs.classList.remove('hidden');
+            }
+
+            // Rewards Grid
+            const rewardsGrid = document.getElementById('rewards-grid');
+            const rewardsToDisplay = (appState.rewards && appState.rewards.length > 0) ? appState.rewards : defaultState.rewards;
+
+            rewardsGrid.innerHTML = rewardsToDisplay.map(reward => {
+                const cost = Number(reward.cost) || Number(appState.goalStars);
+                const rewardReady = appState.stars >= cost;
+                const missingForReward = Math.max(0, cost - appState.stars);
+                return `
+                <button onclick="redeemReward('${reward.id}')"
+                    class="tactile-card relative group rounded-2xl p-4 text-right border-2 flex flex-col justify-between ${
+                        rewardReady
+                            ? 'animate-reward-ready bg-gradient-to-br from-white via-pink-50/80 to-purple-50/70 border-pink-400 hover:border-pink-500 cursor-pointer'
+                            : 'bg-slate-50/70 border-slate-200/80 opacity-85 hover:opacity-100 cursor-pointer'
+                    }">
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="w-11 h-11 rounded-xl bg-white shadow-xs border border-slate-100 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">${reward.emoji || '🎁'}</span>
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${
+                                rewardReady ? 'bg-pink-500 text-white' : 'bg-slate-200/80 text-slate-600'
+                            }">
+                                ${cost} ⭐
+                            </span>
+                        </div>
+                        <div class="font-extrabold text-slate-800 text-sm sm:text-base">${reward.title}</div>
+                        <div class="text-xs text-slate-500 mt-1">${reward.desc || 'צ׳וּפָּר מְיוּחָד לִבְחִירָה'}</div>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-slate-100 text-xs font-extrabold flex items-center justify-between ${
+                        rewardReady ? 'text-pink-600' : 'text-slate-400'
+                    }">
+                        <span>${rewardReady ? 'לַחֲצִי לְמִימּוּשׁ!' : `חֲסֵרִים ${missingForReward} כּוֹכָבִים`}</span>
+                        <span>${rewardReady ? '✨' : '🔒'}</span>
+                    </div>
+                </button>
+            `;
+            }).join('');
+
+            // History List
+            const historyList = document.getElementById('history-list');
+            const undoBtn = document.getElementById('undo-btn');
+            if (!appState.history || appState.history.length === 0) {
+                undoBtn.classList.add('hidden');
+                historyList.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">עֲדַיִן אֵין פְּעִילוּת מְתוּעֶדֶת. לַחֲצִי עַל אֶחָד הַשִּׁיעוּרִים לְמַעְלָה כְּדֵי לִצְבּוֹר כּוֹכָבִים! 🌟</div>`;
+            } else {
+                undoBtn.classList.remove('hidden');
+                historyList.innerHTML = appState.history.map(item => `
+                    <div class="flex items-center justify-between bg-slate-50/90 px-4 py-2.5 rounded-2xl border border-slate-100 text-xs">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base">${item.type === 'reward' ? '🎁' : '⭐'}</span>
+                            <div>
+                                <div class="font-bold text-slate-700">${item.label}</div>
+                                <div class="text-[11px] text-slate-400">${item.date}</div>
+                            </div>
+                        </div>
+                        <span class="font-extrabold px-2.5 py-1 rounded-lg ${
+                            item.delta > 0 ? 'bg-amber-100 text-amber-800' : 'bg-pink-100 text-pink-700'
+                        }">
+                            ${item.delta > 0 ? '+' + item.delta : item.delta} ⭐
+                        </span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showToast(message, isError = false) {
+            let toast = document.getElementById('toast-box');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'toast-box';
+                toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-2xl shadow-xl font-bold text-sm transition-all duration-300 text-white text-center max-w-[90vw]';
+                document.body.appendChild(toast);
+            }
+            toast.style.background = isError
+                ? 'linear-gradient(135deg, #f43f5e, #e11d48)'
+                : 'linear-gradient(135deg, #0284c7, #db2777)';
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 3400);
+        }
+
+        function triggerConfetti() {
+            const symbols = ['⭐', '✨', '🎵', '🌺', '💖', '🌟'];
+            for (let i = 0; i < 24; i++) {
+                const item = document.createElement('div');
+                item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                item.style.position = 'fixed';
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.top = '-20px';
+                item.style.fontSize = (16 + Math.random() * 12) + 'px';
+                item.style.zIndex = '9999';
+                item.style.pointerEvents = 'none';
+                item.style.transition = 'transform 1.8s ease-out, opacity 1.8s ease-out';
+                document.body.appendChild(item);
+                requestAnimationFrame(() => {
+                    item.style.transform = `translateY(${85 + Math.random() * 20}vh) rotate(${Math.random() * 360}deg)`;
+                    item.style.opacity = '0';
+                });
+                setTimeout(() => item.remove(), 1900);
+            }
+        }
+
+        function formatNow() {
+            const now = new Date();
+            return now.toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit' }) + ' • ' +
+                   now.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        window.addLesson = function(type) {
+            const pts = type === 'individual' ? Number(appState.individualPoints) : Number(appState.groupPoints);
+            const label = type === 'individual' ? 'הִשְׁתַּתְּפוּת בְּשִׁיעוּר שִׁילוּב פְּרָטָנִי' : 'הִשְׁתַּתְּפוּת בְּשִׁיעוּר שִׁילוּב קְבוּצָתִי';
+            appState.stars += pts;
+            appState.history.unshift({
+                id: Date.now().toString(),
+                type: 'lesson',
+                label,
+                delta: pts,
+                date: formatNow()
+            });
+            persistState();
+            playChime('star');
+            triggerConfetti();
+            showToast(`כָּל הַכָּבוֹד נוֹעָה! נוֹסְפוּ ${pts} כּוֹכָבִים ⭐🎶`);
+        };
+
+        window.redeemReward = function(rewardId) {
+            const reward = (appState.rewards || defaultState.rewards).find(r => r.id === rewardId);
+            if (!reward) return;
+            const cost = Number(reward.cost) || Number(appState.goalStars);
+            if (appState.stars < cost) {
+                const missing = cost - appState.stars;
+                showToast(`חֲסֵרִים עוֹד ${missing} כּוֹכָבִים כְּדֵי לְמַמֵּשׁ אֶת "${reward.title}" 🌟`, true);
+                return;
+            }
+            appState.stars -= cost;
+            appState.history.unshift({
+                id: Date.now().toString(),
+                type: 'reward',
+                label: `מִימּוּשׁ צ'וּפָּר: ${reward.title}`,
+                delta: -cost,
+                date: formatNow()
+            });
+            persistState();
+            playChime('reward');
+            triggerConfetti();
+            showToast(`אֵיזֶה כֵּיף! מִימַּשְׁתְּ בְּהַצְלָחָה: ${reward.title} 🎉`);
+        };
+
+        window.redeemCustomReward = function() {
+            const input = document.getElementById('custom-reward-input');
+            const val = input.value.trim();
+            if (!val) {
+                showToast('כִּיתְבִי קוֹדֶם אֵיזֶה צ׳וּפָּר תִּרְצִי לִבְחוֹר ✨', true);
+                return;
+            }
+            if (appState.stars < appState.goalStars) {
+                const missing = appState.goalStars - appState.stars;
+                showToast(`חֲסֵרִים עוֹד ${missing} כּוֹכָבִים לַצּ'וּפָּר 🌟`, true);
+                return;
+            }
+            appState.stars -= Number(appState.goalStars);
+            appState.history.unshift({
+                id: Date.now().toString(),
+                type: 'reward',
+                label: `מִימּוּשׁ צ'וּפָּר מְיוּחָד: ${val}`,
+                delta: -Number(appState.goalStars),
+                date: formatNow()
+            });
+            input.value = '';
+            persistState();
+            playChime('reward');
+            triggerConfetti();
+            showToast(`אֵיזֶה כֵּיף! מִימַּשְׁתְּ בְּהַצְלָחָה: ${val} 🎉`);
+        };
+
+        window.undoLastAction = function() {
+            if (!appState.history || appState.history.length === 0) return;
+            const last = appState.history.shift();
+            appState.stars = Math.max(0, appState.stars - last.delta);
+            persistState();
+            showToast('הַפְּעוּלָּה הָאַחֲרוֹנָה בּוּטְּלָה ↩️');
+        };
+
+        window.redeemCustomReward = function() {
+            const input = document.getElementById('custom-reward-input');
+            const val = input.value.trim();
+            if (!val) {
+                showToast('כִּתְבִי קֹדֶם אֵיזֶה צ׳וּפָּר תִּרְצִי לִבְחֹר ✨', true);
+                return;
+            }
+            if (appState.stars < appState.goalStars) {
+                const missing = appState.goalStars - appState.stars;
+                showToast(`חֲסֵרִים עוֹד ${missing} כּוֹכָבִים לַצּ'וּפָּר 🌟`, true);
+                return;
+            }
+            appState.stars -= Number(appState.goalStars);
+            appState.history.unshift({
+                id: Date.now().toString(),
+                type: 'reward',
+                label: `מִמּוּשׁ צ'וּפָּר מְיֻחָד: ${val}`,
+                delta: -Number(appState.goalStars),
+                date: formatNow()
+            });
+            input.value = '';
+            persistState();
+            playChime('reward');
+            triggerConfetti();
+            showToast(`אֵיזֶה כֵּיף! מִמַּשְׁתְּ בְּהַצְלָחָה: ${val} 🎉`);
+        };
+
+        window.undoLastAction = function() {
+            if (!appState.history || appState.history.length === 0) return;
+            const last = appState.history.shift();
+            appState.stars = Math.max(0, appState.stars - last.delta);
+            persistState();
+            showToast('הַפְּעֻלָּה הָאַחֲרוֹנָה בֻּטְּלָה ↩️');
+        };
+
+        window.toggleAdminModal = function() {
+            const modal = document.getElementById('admin-modal');
+            const isHidden = modal.classList.contains('hidden');
+            if (isHidden) {
+                const goalInput = document.getElementById('setting-goal');
+                if (goalInput) goalInput.value = appState.goalStars;
+                document.getElementById('setting-individual').value = appState.individualPoints;
+                document.getElementById('setting-group').value = appState.groupPoints;
+                document.getElementById('board-code-input').value = boardId;
+                const shareUrlInput = document.getElementById('setting-share-url');
+                if (shareUrlInput) shareUrlInput.value = appState.shareUrl || '';
+                renderAdminRewardsList();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        function renderAdminRewardsList() {
+            const container = document.getElementById('admin-rewards-list');
+            const rewards = appState.rewards || [];
+            container.innerHTML = rewards.map((r, idx) => `
+                <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-xl border border-purple-100 text-xs gap-2">
+                    <span class="font-bold text-slate-700 flex-1">${r.emoji || '🎁'} ${r.title}</span>
+                    <div class="flex items-center gap-1">
+                        <input type="number" min="1" max="50" value="${Number(r.cost) || appState.goalStars}" onchange="updateRewardCost(${idx}, this.value)" class="w-12 rounded-lg border border-purple-200 px-1.5 py-0.5 text-center font-bold text-purple-800">
+                        <span class="text-[11px] text-slate-400">⭐</span>
+                    </div>
+                    <button onclick="removeRewardOption(${idx})" class="text-rose-500 hover:text-rose-700 font-bold px-2 py-0.5 rounded-lg hover:bg-rose-50">
+                        הָסֵר
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.updateRewardCost = function(idx, newCost) {
+            const val = parseInt(newCost, 10);
+            if (val >= 1 && appState.rewards[idx]) {
+                appState.rewards[idx].cost = val;
+                persistState();
+            }
+        };
+
+        window.addNewRewardOption = function() {
+            const emoji = document.getElementById('new-reward-emoji').value.trim() || '🎁';
+            const title = document.getElementById('new-reward-title').value.trim();
+            const costInput = parseInt(document.getElementById('new-reward-cost').value, 10);
+            if (!title) return;
+            appState.rewards.push({
+                id: 'r_' + Date.now(),
+                title,
+                emoji,
+                desc: 'צ׳וּפָּר לִבְחִירָה',
+                cost: costInput >= 1 ? costInput : Number(appState.goalStars)
+            });
+            document.getElementById('new-reward-title').value = '';
+            document.getElementById('new-reward-cost').value = '';
+            renderAdminRewardsList();
+            persistState();
+        };
+
+        window.removeRewardOption = function(idx) {
+            appState.rewards.splice(idx, 1);
+            renderAdminRewardsList();
+            persistState();
+        };
+
+        window.saveSettings = function() {
+            const goalEl = document.getElementById('setting-goal');
+            const goal = goalEl ? parseInt(goalEl.value, 10) : NaN;
+            const ind = parseInt(document.getElementById('setting-individual').value, 10);
+            const grp = parseInt(document.getElementById('setting-group').value, 10);
+            const shareUrlEl = document.getElementById('setting-share-url');
+            if (goal >= 1) appState.goalStars = goal;
+            if (ind >= 1) appState.individualPoints = ind;
+            if (grp >= 1) appState.groupPoints = grp;
+            if (shareUrlEl) appState.shareUrl = shareUrlEl.value.trim();
+            persistState();
+            toggleAdminModal();
+            showToast('הַהַגְדָּרוֹת נִשְׁמְרוּ בְּהַצְלָחָה ✓');
+        };
+
+        let resetConfirmArmed = false;
+        window.confirmResetProgress = function() {
+            const btn = document.getElementById('reset-btn');
+            if (!resetConfirmArmed) {
+                resetConfirmArmed = true;
+                btn.textContent = '⚠️ לַחֲצִי שׁוּב לְאִישׁוּר אִיפּוּס מָלֵא';
+                setTimeout(() => {
+                    resetConfirmArmed = false;
+                    btn.textContent = '🗑️ אִיפּוּס כּוֹכָבִים וְהִיסְטוֹרְיָה';
+                }, 4000);
+                return;
+            }
+            appState.stars = 0;
+            appState.history = [];
+            resetConfirmArmed = false;
+            btn.textContent = '🗑️ אִיפּוּס כּוֹכָבִים וְהִיסְטוֹרְיָה';
+            persistState();
+            showToast('הַכּוֹכָבִים וְהַהִיסְטוֹרְיָה אוּפְּסוּ');
+        };
+
+        window.handleImageUpload = function(event, key) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 320;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+                    else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    appState[key] = canvas.toDataURL('image/jpeg', 0.8);
+                    persistState();
+                    showToast('הַתְּמוּנָה עוּדְכְּנָה וְנִשְׁמְרָה בַּלּוּחַ 🖼️');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearCustomImages = function() {
+            appState.headerImg = '';
+            appState.badgeImg = '';
+            persistState();
+            showToast('הוּחְזְרוּ הָאִיוּרִים הַמְּקוֹרִיִּים');
+        };
+
+        window.setHeroTheme = function(themeKey) {
+            appState.heroTheme = themeKey;
+            persistState();
+            showToast('צֶבַע הָרֶקַע עוּדְכַּן בְּהַצְלָחָה 🎨✨');
+        };
+
+        window.sendWhatsAppUpdate = function() {
+            const baseUrl = (appState.shareUrl && appState.shareUrl.trim()) ? appState.shareUrl.trim() : window.location.href;
+            let updateUrl = baseUrl;
+            try {
+                const urlObj = new URL(baseUrl);
+                urlObj.searchParams.set('board', boardId);
+                urlObj.searchParams.set('stars', String(appState.stars));
+                const compactState = { stars: appState.stars, history: (appState.history || []).slice(0, 10) };
+                urlObj.searchParams.set('state', btoa(unescape(encodeURIComponent(JSON.stringify(compactState)))));
+                updateUrl = urlObj.toString();
+            } catch (e) { /* Fallback to baseUrl */ }
+
+            const msg = `עִדְכּוּן מֵהַלּוּחַ שֶׁל נוֹעָה ⭐🦜\nכַּמּוּת הַכּוֹכָבִים הַנּוֹכְחִית: ${appState.stars}\n\nלִפְתִיחַת הַלּוּחַ הַמְּעֻדְכָּן:\n${updateUrl}`;
+            const temp = document.createElement('textarea');
+            temp.value = msg;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank');
+            showToast('הוֹדָעַת הָעִדְכּוּן הוּעְתְּקָה וְנִפְתְּחָה לְוָואטְסְאַפּ 📲');
+        };
+
+        window.shareBoardLink = function() {
+            const targetUrl = (appState.shareUrl && appState.shareUrl.trim()) ? appState.shareUrl.trim() : '';
+            if (!targetUrl) {
+                toggleAdminModal();
+                showToast('הַדְבִּיקִי קוֹדֶם אֶת קִישׁוּר הָאֲתָר שֶׁלָּךְ (מַתְחִיל ב-sites.google.com/view/...) בַּהַגְדָּרוֹת 🔗', true);
+                return;
+            }
+            const shareText = `הֵיי! הִינֵּה הַקִּישׁוּר לְלוּחַ הַכּוֹכָבִים הַמְּשׁוּתָּף שֶׁל נוֹעָה ⭐🦜:\n${targetUrl}`;
+            const temp = document.createElement('textarea');
+            temp.value = shareText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('הַקִּישׁוּר לַלּוּחַ הוּעְתַּק! אֶפְשָׁר לְהַדְבִּיק בְּוָואטְסְאַפּ 📋');
+        };
+
+        window.switchBoardCode = function() {
+            const newCode = document.getElementById('board-code-input').value.trim();
+            if (!newCode) return;
+            boardId = newCode;
+            const url = new URL(window.location.href);
+            url.searchParams.set('board', boardId);
+            window.history.replaceState({}, '', url);
+            appState = JSON.parse(localStorage.getItem('noa_board_' + boardId)) || { ...defaultState };
+            initCloudSync();
+            showToast(`הִתְחַבַּרְתְּ לַלּוּחַ: ${boardId} ☁️`);
+        };
+
+        renderAll();
+        initCloudSync();
+    </script>
+</body>
+</html>
